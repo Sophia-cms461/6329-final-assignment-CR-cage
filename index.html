@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Chicken–Rabbit in One Cage • Step-by-Step Reasoning (+ Audio)</title>
+<style>
+  :root{
+    --bg:#f7f9fc; --panel:#ffffff;
+    --primary:#2c7be5; --success:#00a86b; --danger:#ff6b6b; --text:#243447;
+    --radius:16px; --shadow:0 8px 20px rgba(0,0,0,.08);
+  }
+  body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;}
+  .wrap{max-width:840px;margin:32px auto;padding:0 16px;}
+  .panel{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:22px;}
+  .header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .title{font-weight:700;color:var(--text)}
+  .controlsTop{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{appearance:none;border:none;border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+  .btn-primary{background:var(--primary);color:#fff}
+  .btn-plain{background:#fff;color:#243447}
+  .btn-success{background:var(--success);color:#fff}
+  .progress{height:6px;background:#e9eef5;border-radius:999px;overflow:hidden}
+  .progress > div{height:100%;width:0;background:var(--primary);transition:width .35s}
+
+  .card{margin-top:12px;border:1px solid #eef2f7;border-radius:14px;padding:16px}
+  .story{color:#4a5568;font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .visual{margin:12px 0}
+  .groups{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .box{display:grid;grid-auto-flow:column;grid-auto-columns:36px;gap:6px;padding:8px;border:1px solid #edf0f5;border-radius:10px;background:#fff}
+  .cell{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:22px}
+
+  .step{margin-top:8px;padding:12px;border:1px dashed #e3e8ef;border-radius:12px;background:#fbfcff}
+  .stepHead{display:flex;align-items:center;gap:8px}
+  .step h4{margin:0 0 8px;color:#243447;font-size:16px;flex:1}
+  .qa{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .answer{width:120px;font-size:20px;text-align:center;border:2px solid #d9dfe7;border-radius:10px;padding:6px 10px;outline:none}
+  .answer:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(44,123,229,.15)}
+  .answer.invalid{border-color:var(--danger);background:#fff5f5}
+  .stepHint{min-height:20px;color:#6b7c93;font-size:13px;margin-top:6px}
+  .stepHint.error{color:var(--danger)} .stepHint.ok{color:var(--success)}
+  .shake{animation:shake .26s ease-in-out}
+  @keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}100%{transform:translateX(0)}}
+
+  .buttons{display:flex;gap:10px;justify-content:center;margin-top:10px}
+  .btnAudio{
+    width:34px;height:34px;border-radius:50%;border:2px solid #d9dfe7;background:#fff;color:#243447;
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s, box-shadow .2s;
+  }
+  .btnAudio:active{transform:translateY(1px)}
+  .btnAudio[data-state="playing"]{border-color:var(--primary); box-shadow:0 0 0 3px rgba(44,123,229,.15)}
+  .btnAudio .icon{font-size:16px;line-height:1}
+
+  .confetti{pointer-events:none;position:fixed;inset:0;z-index:9999}
+  @media (max-width:540px){ .answer{width:100px;font-size:18px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <div class="header">
+      <div class="title">Chicken–Rabbit in One Cage (Step-by-Step)</div>
+      <div class="controlsTop">
+        <button class="btn btn-plain" id="visualBtn">Visual: ON</button>
+        <button class="btn btn-plain" id="modeBtn" title="Switch problem mode">Mode: Fixed</button>
+      </div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+
+    <div class="card" id="card">
+      <!-- story + question audio -->
+      <div class="story" id="story">
+        <span id="storyText"></span>
+        <button class="btnAudio" id="audioBtnQ" aria-label="Play question" title="Play question" data-key="question" data-state="paused"><span class="icon">▶</span></button>
+        <audio id="audioQ" preload="metadata" src=""></audio>
+      </div>
+
+      <div class="visual" id="visual"></div>
+
+      <!-- Step 1 -->
+      <div class="step" id="s1">
+        <div class="stepHead">
+          <h4>Step 1 — If all animals were chickens (2 legs each), how many legs would there be?</h4>
+          <button class="btnAudio" id="audioBtnS1" aria-label="Play Step 1" title="Play Step 1" data-key="s1" data-state="paused"><span class="icon">▶</span></button>
+          <audio id="audioS1" preload="metadata" src=""></audio>
+        </div>
+        <div class="qa">
+          <input id="in1" class="answer" type="number" inputmode="numeric"/>
+          <button class="btn btn-primary" id="check1">Check</button>
+        </div>
+        <div class="stepHint" id="h1"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step" id="s2" style="display:none">
+        <div class="stepHead">
+          <h4>Step 2 — How many extra legs compared to Step 1?</h4>
+          <button class="btnAudio" id="audioBtnS2" aria-label="Play Step 2" title="Play Step 2" data-key="s2" data-state="paused"><span class="icon">▶</span></button>
+          <audio id="audioS2" preload="metadata" src=""></audio>
+        </div>
+        <div class="qa">
+          <input id="in2" class="answer" type="number" inputmode="numeric"/>
+          <button class="btn btn-primary" id="check2">Check</button>
+        </div>
+        <div class="stepHint" id="h2"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step" id="s3" style="display:none">
+        <div class="stepHead">
+          <h4>Step 3 — Each rabbit has 2 more legs than a chicken. How many rabbits?</h4>
+          <button class="btnAudio" id="audioBtnS3" aria-label="Play Step 3" title="Play Step 3" data-key="s3" data-state="paused"><span class="icon">▶</span></button>
+          <audio id="audioS3" preload="metadata" src=""></audio>
+        </div>
+        <div class="qa">
+          <input id="in3" class="answer" type="number" inputmode="numeric"/>
+          <button class="btn btn-primary" id="check3">Check</button>
+        </div>
+        <div class="stepHint" id="h3"></div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step" id="s4" style="display:none">
+        <div class="stepHead">
+          <h4>Step 4 — How many chickens are there?</h4>
+          <button class="btnAudio" id="audioBtnS4" aria-label="Play Step 4" title="Play Step 4" data-key="s4" data-state="paused"><span class="icon">▶</span></button>
+          <audio id="audioS4" preload="metadata" src=""></audio>
+        </div>
+        <div class="qa">
+          <input id="in4" class="answer" type="number" inputmode="numeric"/>
+          <button class="btn btn-primary" id="check4">Check</button>
+        </div>
+        <div class="stepHint" id="h4"></div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn btn-success" id="nextBtn" style="display:none">Next problem</button>
+        <button class="btn btn-plain" id="restartBtn" style="display:none">Restart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas class="confetti" id="confettiCanvas" aria-hidden="true"></canvas>
+
+<script>
+/* ============ CONFIG ============ */
+const CFG = {
+  visualEnabled: true,           // ON/OFF visual
+  visualAnimalLimit: 20,         // only show icons if total animals ≤ 20
+  iconChicken: '🐔',
+  iconRabbit:  '🐰',
+  msg: {
+    enter: 'Please enter a number.',
+    wrong: 'Oops! Try again.',
+    right: 'Great! Correct.',
+    done:  n => `All ${n} problems completed!`
+  },
+  mode: 'fixed',                 // 'fixed' or 'table9x9'
+  tableCount: 8,
+  /* ====== 填入你的音频链接（HTTPS） ====== */
+  audio: {
+    question: 'question.mp3',
+    s1:       'step1.mp3',
+    s2:       'step2.mp3',
+    s3:        'step3.mp3',
+    s4:       'step4.mp3',
+  }
+};
+
+/* ============ PROBLEM SETS ============ */
+let PROBLEMS = [
+  { animals:10, legs:28 },   // 6 rabbits, 4 chickens
+  { animals:12, legs:30 },   // 3 rabbits, 9 chickens
+  { animals:8,  legs:22 },   // 5 rabbits, 3 chickens
+  { animals:14, legs:38 }    // 7 rabbits, 7 chickens
+];
+
+function makeTable9x9(count=8){
+  const arr=[]; const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+  for(let i=0;i<count;i++){
+    const A = rand(6,14);
+    const R = rand(0, Math.min(8, A));
+    const C = A - R; const L = 2*C + 4*R;
+    arr.push({ animals:A, legs:L });
+  }
+  return arr;
+}
+if (CFG.mode==='table9x9'){ PROBLEMS = makeTable9x9(CFG.tableCount); }
+
+/* ============ ELEMENTS & STATE ============ */
+const bar=document.getElementById('bar');
+const storyText=document.getElementById('storyText');
+const visual=document.getElementById('visual');
+const card=document.getElementById('card');
+
+const s1=document.getElementById('s1'), in1=document.getElementById('in1'), h1=document.getElementById('h1'), check1=document.getElementById('check1');
+const s2=document.getElementById('s2'), in2=document.getElementById('in2'), h2=document.getElementById('h2'), check2=document.getElementById('check2');
+const s3=document.getElementById('s3'), in3=document.getElementById('in3'), h3=document.getElementById('h3'), check3=document.getElementById('check3');
+const s4=document.getElementById('s4'), in4=document.getElementById('in4'), h4=document.getElementById('h4'), check4=document.getElementById('check4');
+
+const nextBtn=document.getElementById('nextBtn');
+const restartBtn=document.getElementById('restartBtn');
+const visualBtn=document.getElementById('visualBtn');
+const modeBtn=document.getElementById('modeBtn');
+
+const audioQ=document.getElementById('audioQ');
+const audioS1=document.getElementById('audioS1');
+const audioS2=document.getElementById('audioS2');
+const audioS3=document.getElementById('audioS3');
+const audioS4=document.getElementById('audioS4');
+
+const audioBtnQ=document.getElementById('audioBtnQ');
+const audioBtnS1=document.getElementById('audioBtnS1');
+const audioBtnS2=document.getElementById('audioBtnS2');
+const audioBtnS3=document.getElementById('audioBtnS3');
+const audioBtnS4=document.getElementById('audioBtnS4');
+
+let idx=0;
+
+/* ============ RENDER VISUAL (groups only) ============ */
+function renderVisual(groups, perGroup){
+  const show = CFG.visualEnabled && (groups*perGroup <= CFG.visualAnimalLimit);
+  if (!show) { visual.innerHTML = ''; return; }
+
+  const total = groups*perGroup;
+  const chickens = groups; const per = perGroup;
+  const cont=document.createElement('div'); cont.className='groups';
+
+  // Left: chickens grouped
+  let leftHTML = '<div class="box">';
+  for(let g=0;g<chickens;g++){ leftHTML += `<div class="cell">${CFG.iconChicken}</div>`; }
+  leftHTML += '</div>';
+
+  // Right: rabbits grouped (not shown at start; keep minimal)
+  let rightHTML = ''; // intentionally minimal to avoid revealing answer
+
+  cont.innerHTML = leftHTML + rightHTML;
+  visual.innerHTML = ''; visual.appendChild(cont);
+}
+
+/* ============ LOAD PROBLEM ============ */
+function loadProblem(i){
+  const p = PROBLEMS[i];
+  storyText.textContent = `In one cage, there are ${p.animals} animals and ${p.legs} legs in total. Let’s find how many chickens and how many rabbits.`;
+
+  // reset steps
+  [in1,in2,in3,in4].forEach(el=>{ el.value=''; el.classList.remove('invalid'); });
+  [h1,h2,h3,h4].forEach(h=>{ h.textContent=''; h.className='stepHint'; });
+  s2.style.display='none'; s3.style.display='none'; s4.style.display='none';
+  nextBtn.style.display='none'; restartBtn.style.display='none';
+
+  // set audio srcs each time (可换不同题干音频，如果你有）
+  audioQ.src  = CFG.audio.question || '';
+  audioS1.src = CFG.audio.s1 || '';
+  audioS2.src = CFG.audio.s2 || '';
+  audioS3.src = CFG.audio.s3 || '';
+  audioS4.src = CFG.audio.s4 || '';
+  resetAudioUI();
+
+  // visual
+  renderVisual(p.animals, 1); // 分组可视化（不泄露答案）
+
+  // progress
+  bar.style.width = Math.round(i/PROBLEMS.length*100)+'%';
+
+  in1.focus();
+}
+
+/* ============ CHECK STEPS ============ */
+function ok(h,msg){ h.textContent=msg; h.className='stepHint ok'; }
+function err(h,msg){ h.textContent=msg; h.className='stepHint error'; card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+
+check1.addEventListener('click', ()=>{
+  const p = PROBLEMS[idx];
+  const expected = p.animals * 2;
+  const val = Number(in1.value.trim());
+  if(Number.isNaN(val)){ in1.classList.add('invalid'); err(h1, CFG.msg.enter); return;}
+  if(val === expected){ in1.classList.remove('invalid'); ok(h1, CFG.msg.right); s2.style.display='block'; in2.focus(); }
+  else { in1.classList.add('invalid'); err(h1, CFG.msg.wrong); }
+});
+
+check2.addEventListener('click', ()=>{
+  const p = PROBLEMS[idx];
+  const expected1 = p.animals * 2;
+  const extra = p.legs - expected1;
+  const val = Number(in2.value.trim());
+  if(Number.isNaN(val)){ in2.classList.add('invalid'); err(h2, CFG.msg.enter); return;}
+  if(val === extra){ in2.classList.remove('invalid'); ok(h2, CFG.msg.right); s3.style.display='block'; in3.focus(); }
+  else { in2.classList.add('invalid'); err(h2, CFG.msg.wrong); }
+});
+
+check3.addEventListener('click', ()=>{
+  const p = PROBLEMS[idx];
+  const expected1 = p.animals * 2;
+  const extra = p.legs - expected1;
+  const rabbits = extra / 2;
+  const val = Number(in3.value.trim());
+  if(Number.isNaN(val)){ in3.classList.add('invalid'); err(h3, CFG.msg.enter); return;}
+  if(val === rabbits){ in3.classList.remove('invalid'); ok(h3, CFG.msg.right); s4.style.display='block'; in4.focus(); }
+  else { in3.classList.add('invalid'); err(h3, CFG.msg.wrong); }
+});
+
+check4.addEventListener('click', ()=>{
+  const p = PROBLEMS[idx];
+  const expected1 = p.animals * 2;
+  const extra = p.legs - expected1;
+  const rabbits = extra / 2;
+  const chickens = p.animals - rabbits;
+
+  const val = Number(in4.value.trim());
+  if(Number.isNaN(val)){ in4.classList.add('invalid'); err(h4, CFG.msg.enter); return;}
+  if(val === chickens){ in4.classList.remove('invalid'); ok(h4, CFG.msg.right); nextBtn.style.display='inline-block'; }
+  else { in4.classList.add('invalid'); err(h4, CFG.msg.wrong); }
+});
+
+nextBtn.addEventListener('click', ()=>{
+  idx++;
+  if(idx < PROBLEMS.length){ loadProblem(idx); }
+  else { celebrate(PROBLEMS.length); }
+});
+restartBtn.addEventListener('click', ()=>{ idx=0; loadProblem(idx); });
+
+/* ============ TOP TOGGLES ============ */
+visualBtn.addEventListener('click', ()=>{
+  CFG.visualEnabled = !CFG.visualEnabled;
+  visualBtn.textContent = `Visual: ${CFG.visualEnabled?'ON':'OFF'}`;
+  loadProblem(idx);
+});
+modeBtn.addEventListener('click', ()=>{
+  CFG.mode = (CFG.mode==='fixed' ? 'table9x9' : 'fixed');
+  modeBtn.textContent = `Mode: ${CFG.mode==='fixed'?'Fixed':'9×9'}`;
+  PROBLEMS = (CFG.mode==='fixed')
+    ? [{animals:10,legs:28},{animals:12,legs:30},{animals:8,legs:22},{animals:14,legs:38}]
+    : makeTable9x9(CFG.tableCount);
+  idx=0; loadProblem(idx);
+});
+
+/* ============ AUDIO: minimal play buttons ============ */
+const audioMap = {
+  question: { btn: audioBtnQ, el: audioQ },
+  s1:       { btn: audioBtnS1, el: audioS1 },
+  s2:       { btn: audioBtnS2, el: audioS2 },
+  s3:       { btn: audioBtnS3, el: audioS3 },
+  s4:       { btn: audioBtnS4, el: audioS4 }
+};
+
+// 绑定点击事件
+Object.entries(audioMap).forEach(([key, {btn, el}])=>{
+  btn.addEventListener('click', ()=>{
+    togglePlay(key);
+  });
+  // 当音频结束时，恢复为▶
+  el.addEventListener('ended', ()=> setBtnState(key, 'paused'));
+});
+
+// 切换播放/暂停
+function togglePlay(key){
+  const {btn, el} = audioMap[key];
+  // 暂停其他音频，保证一次只播一条
+  pauseAllExcept(key);
+  if(el.paused){
+    el.currentTime = 0;
+    el.play().then(()=> setBtnState(key, 'playing')).catch(()=>{/* 可能被浏览器阻止，需用户先交互 */});
+  }else{
+    el.pause();
+    setBtnState(key, 'paused');
+  }
+}
+function pauseAllExcept(keyKeep){
+  Object.entries(audioMap).forEach(([key, {el}])=>{
+    if(key!==keyKeep){ try{ el.pause(); }catch(e){} }
+  });
+  Object.keys(audioMap).forEach(k=> setBtnState(k, k===keyKeep && !audioMap[k].el.paused ? 'playing' : 'paused'));
+}
+function setBtnState(key, state){
+  const {btn} = audioMap[key];
+  btn.dataset.state = state;
+  btn.querySelector('.icon').textContent = (state==='playing' ? '⏸' : '▶');
+}
+function resetAudioUI(){
+  Object.values(audioMap).forEach(({btn, el})=>{
+    btn.dataset.state = 'paused';
+    btn.querySelector('.icon').textContent = '▶';
+    try{ el.pause(); el.currentTime=0; }catch(e){}
+  });
+}
+
+/* ============ CONFETTI ============ */
+const cvs=document.getElementById('confettiCanvas'), ctx=cvs.getContext('2d');
+function resize(){ cvs.width=window.innerWidth; cvs.height=window.innerHeight; }
+window.addEventListener('resize', resize); resize();
+
+function celebrate(n){
+  document.querySelector('.panel').innerHTML = `
+    <div class="card" style="text-align:center">
+      <h2 style="color:${getComputedStyle(document.documentElement).getPropertyValue('--success')};margin:8px 0 6px">🎉 Well done!</h2>
+      <p style="color:#4a5568">${CFG.msg.done(n)}</p>
+      <div class="buttons"><button class="btn btn-plain" id="rst2">Restart</button></div>
+    </div>`;
+  launch(); draw();
+  document.getElementById('rst2').addEventListener('click', ()=>location.reload());
+}
+let pieces=[];
+function launch(){
+  pieces=[]; const colors=['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#B983FF'];
+  for(let i=0;i<160;i++){
+    pieces.push({x:Math.random()*cvs.width,y:-20-Math.random()*cvs.height/2,r:3+Math.random()*5,
+      c:colors[Math.floor(Math.random()*colors.length)],vx:-2+Math.random()*4,vy:2+Math.random()*3,g:.05,life:140+Math.random()*100});
+  }
+}
+function draw(){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  pieces.forEach(p=>{ ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.life--; });
+  pieces=pieces.filter(p=>p.life>0 && p.y<cvs.height+30);
+  if(pieces.length>0) requestAnimationFrame(draw);
+}
+
+/* ============ START ============ */
+loadProblem(idx);
+</script>
+</body>
+</html>
